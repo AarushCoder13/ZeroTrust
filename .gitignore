@@ -6,7 +6,6 @@ __pycache__/
 build/
 dist/
 *.spec
-NEXUS_3_IN_1/1_Software/*.exe
 
 # Node & Cloudflare
 node_modules/
