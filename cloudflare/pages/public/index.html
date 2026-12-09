@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NEXUS Cloud Control Plane</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #0b1020; color: #e2e8f0; }
+    h1, h2 { color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
+    input, textarea { width: 100%; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer; margin-right: 6px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>NEXUS Cloud Control Plane</h1>
+  <p class="muted">Same-origin portal proxying <code>/api/v1/*</code> to the NEXUS Worker via service binding <code>API</code>.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Account &amp; Auth</h2>
+      <input id="emailInput" type="email" placeholder="you@example.com" />
+      <input id="passwordInput" type="password" placeholder="Password (min 10 chars)" />
+      <button id="registerBtn">Register</button>
+      <button id="loginBtn">Login</button>
+      <button id="exportBtn">Export Data</button>
+      <button id="deleteBtn" style="background:#dc2626">Delete Account</button>
+      <p id="authMsg" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>JSON Policy Editor (Optimistic Locking)</h2>
+      <p class="muted">Current revision: <span id="policyRev">0</span></p>
+      <textarea id="policyEditor" rows="7">{"version":1,"default_action":"deny","agents":{}}</textarea>
+      <button id="loadPolicyBtn">Load Policy</button>
+      <button id="savePolicyBtn">Save Policy</button>
+      <p id="policyMsg" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>Device Pairing &amp; Activation Keys</h2>
+      <input id="pairingIdInput" type="text" placeholder="Pending pairing_id to approve" />
+      <button id="approvePairBtn">Approve Pairing</button>
+      <button id="genKeyBtn">Generate One-Time Activation Key</button>
+      <p id="deviceMsg" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>Tab-Memory-Only AI Provider Key Scratchpad</h2>
+      <p class="muted">Held strictly in JavaScript tab memory. Never uploaded, never saved to storage, cleared on reload.</p>
+      <input id="scratchpadKey" type="password" autocomplete="off" placeholder="Paste ephemeral provider key (tab-memory only)" />
+      <button id="clearScratchpadBtn">Clear Memory</button>
+      <p id="scratchpadStatus" class="muted">Empty</p>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

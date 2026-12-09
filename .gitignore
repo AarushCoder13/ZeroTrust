@@ -1,0 +1,23 @@
+# Python & PyInstaller
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.spec
+NEXUS_3_IN_1/1_Software/*.exe
+
+# Node & Cloudflare
+node_modules/
+.wrangler/
+extension/dist/
+
+# Local runtime state & secrets (never commit)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.dpapi
+audit.jsonl
+.env
+.dev.vars

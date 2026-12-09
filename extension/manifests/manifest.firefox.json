@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "NEXUS Supervisor (Metadata-Only)",
+  "version": "0.1.0",
+  "description": "Zero-trust, metadata-only AI platform detection and local/cloud supervisor.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nexus-supervisor@nexus.local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "optional_host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://*/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://www.perplexity.ai/*",
+    "https://grok.com/*",
+    "https://chat.deepseek.com/*",
+    "https://chat.mistral.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://github.com/*",
+    "https://cursor.com/*",
+    "https://codeium.com/*"
+  ],
+  "background": {
+    "scripts": ["src/background/service-worker.js"],
+    "type": "module"
+  },
+  "icons": {
+    "48": "src/assets/nexus_logo_44.png",
+    "128": "src/assets/nexus_logo_128.png"
+  },
+  "action": {
+    "default_icon": "src/assets/nexus_logo_44.png",
+    "default_popup": "src/popup/popup.html",
+    "default_title": "NEXUS Supervisor"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  }
+}

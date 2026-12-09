@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NEXUS Extension Settings</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      max-width: 760px;
+      margin: 28px auto;
+      padding: 0 18px;
+      background: linear-gradient(155deg, #1682d6 0%, #0d5b9e 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .header img { width: 42px; height: 42px; }
+    h1 { font-size: 22px; margin: 0; color: #ffffff; }
+    h2 { font-size: 15px; margin: 0 0 10px; color: #38bdf8; }
+    .card {
+      background: #093158;
+      border: 1px solid #2571b5;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(3, 18, 36, 0.3);
+    }
+    label { display: block; margin: 8px 0; font-size: 13px; }
+    input[type="url"], input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #1b5b90;
+      background: #06223e;
+      color: #f8fafc;
+    }
+    button {
+      background: linear-gradient(135deg, #5b21b6, #9333ea);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .muted { color: #94b8d7; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="../assets/nexus_logo_44.png" alt="NEXUS" />
+    <h1>NEXUS Browser Extension Settings</h1>
+  </div>
+
+  <div class="card">
+    <h2>1. Connection Mode</h2>
+    <label>
+      <input type="radio" name="mode" value="local" checked />
+      This computer (NEXUS Local Monitor — <code>http://127.0.0.1:8765</code>)
+    </label>
+    <label>
+      <input type="radio" name="mode" value="cloud" />
+      NEXUS Cloud (HTTPS origin)
+    </label>
+    <label>
+      Cloud HTTPS Origin:
+      <input id="cloudOrigin" type="url" placeholder="https://nexus.example.workers.dev" />
+    </label>
+    <button id="saveModeBtn">Save Connection Mode &amp; Request Host Permission</button>
+    <p id="modeMsg" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2>2. PKCE Device Pairing (No Bearer Token Copying)</h2>
+    <p class="muted">Starts a short-lived PKCE challenge, opens approval in the NEXUS dashboard, and exchanges for a device-scoped token.</p>
+    <button id="pairStartBtn">Start PKCE Pairing</button>
+    <button id="pairCheckBtn">Check Approval &amp; Complete Pairing</button>
+    <p id="pairMsg" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2>3. Optional Per-Site Host Permissions</h2>
+    <p class="muted">DOM observers remain disabled (<code>observationAvailable: false</code>, <code>verified: false</code>) until manually verified against live websites.</p>
+    <div id="siteList"></div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
